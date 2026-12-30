@@ -475,6 +475,114 @@
         section{scroll-margin-top:128px}
       }
     </style>
+    <style>
+      /* ---------- mobile adaptation pass ----------
+         Phones get their own layout instead of a squeezed desktop page:
+         a tidy two-row header (brand + links, then the two downloads
+         side by side), a smaller title card over the room, grid rows
+         for the shortcut / filter buttons, two-column honors wall,
+         and touch-friendly targets throughout. */
+      @media (max-width:700px){
+        html{-webkit-text-size-adjust:100%}
+        .wrap{width:calc(100% - 24px)}
+
+        /* header: row 1 brand + links, row 2 downloads sharing the width */
+        .nav-in{padding:7px 0 8px;gap:7px 8px}
+        .nav::after{height:8px}
+        .brand{font-size:16px}
+        .brand svg{width:22px;height:22px}
+        .nav-links a{min-height:40px;padding:7px 8px;font-size:14px}
+        .nav .btn{flex:1 1 42%;min-height:40px;padding:7px 8px;font-size:14px}
+        section{scroll-margin-top:118px;padding-top:38px}
+
+        /* 3D stage: shorter, stable height (svh so the browser chrome
+           showing/hiding does not resize the canvas mid-scroll), and
+           vertical swipes scroll the page instead of rotating the room */
+        .stage-wrap{padding-top:12px}
+        .stage{height:min(62svh,540px);min-height:440px;border-radius:20px;box-shadow:5px 6px 0 rgba(111,70,48,.25)}
+        .stage canvas{touch-action:pan-y !important}
+        .stage-title{top:10px;left:10px;width:max-content;max-width:calc(100% - 20px);padding:9px 12px 10px;border-radius:14px}
+        .stage-title .sticker{font-size:10.5px;padding:2px 9px;margin-bottom:5px;white-space:nowrap}
+        .stage-title h1{font-size:23px;line-height:1.2;white-space:nowrap}
+        .room-card-info{left:10px;right:10px;bottom:10px;width:auto;padding:12px 14px}
+        .room-info-close{width:40px;height:40px;min-height:40px}
+        .stage-tools{gap:10px;margin-top:12px}
+        .stage-hint2{font-size:13px;line-height:1.6}
+        .stage-hint2 .hand{font-size:18px}
+        .stage-bar2{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:7px;margin-left:0}
+        .stage-btn{min-height:42px;padding:7px 4px;font-size:13px}
+        .stage-btn:last-child{grid-column:span 3}
+
+        /* section heads */
+        h2{font-size:28px}
+        .sec-head{gap:10px}
+        .sec-head svg{width:28px;height:28px}
+        .sec-head .hand{font-size:21px}
+        #about .sec-head .hand{display:none}
+        .sec-note{font-size:15px;margin-bottom:18px}
+
+        /* works: filters in a 4 + 3 grid, tighter cards */
+        .filters{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-bottom:22px}
+        .filter{grid-column:span 3;min-height:42px;padding:7px 4px;font-size:13.5px}
+        .filter:nth-child(n+5){grid-column:span 4}
+        .project{margin-bottom:22px}
+        .diorama{box-shadow:4px 5px 0 rgba(111,70,48,.25)}
+        .diorama .wall{padding:14px 14px 0}
+        .featured .wall{padding:14px}
+        .board-row{gap:10px;margin-top:10px}
+        .label{padding:16px 16px 18px}
+        .project-desc{font-size:15px}
+
+        /* about / honors / social */
+        .panel{padding:20px 18px;box-shadow:4px 5px 0 rgba(111,70,48,.25)}
+        .avatar-about{width:68px}
+        .wall-board{padding:20px 14px;box-shadow:4px 5px 0 rgba(111,70,48,.25)}
+        .honors{grid-template-columns:1fr 1fr;gap:14px 12px}
+        .honors li{padding:16px 12px 13px;font-size:13.5px;line-height:1.55}
+        .honors li:nth-child(n){transform:rotate(-.8deg)}
+        .honors li:nth-child(even){transform:rotate(.8deg)}
+        .honors b{font-size:18px}
+        .social-stats{gap:8px}
+        .social-stats div{padding:6px 13px;font-size:13px}
+        .tv-card{padding:14px 14px 16px;box-shadow:4px 5px 0 rgba(111,70,48,.25)}
+        .tv-actions .btn{flex:1 1 auto}
+        .copy-btn{min-height:40px;padding:7px 14px}
+
+        /* contact arch + stacked actions */
+        .contact{margin:44px auto 48px;border-radius:110px 110px 20px 20px;padding:46px 18px 30px;box-shadow:5px 6px 0 rgba(111,70,48,.28)}
+        .contact::before{inset:10px;border-radius:100px 100px 14px 14px}
+        .contact h2{font-size:27px}
+        .contact-card{padding:14px 16px}
+        .contact-cta .btn{flex:1 1 100%;min-height:48px}
+
+        /* lightbox */
+        .lightbox{padding:14px}
+        .lightbox img{max-height:calc(100dvh - 120px)}
+        .lb-btn{width:42px;height:42px}
+        .lb-prev{left:8px}
+        .lb-next{right:8px}
+      }
+      @media (max-width:380px){
+        .brand{font-size:15px}
+        .nav-links a{padding:7px 6px;font-size:13.5px}
+        .stage{min-height:420px}
+        .stage-title h1{font-size:21px}
+        .stage-btn{font-size:12.5px}
+        .filter{font-size:12.5px}
+        .honors{gap:12px 10px}
+        .honors li{font-size:13px;padding:15px 10px 12px}
+      }
+      /* landscape phones: header scrolls away, stage fits the screen */
+      @media (max-height:500px) and (max-width:900px){
+        .nav{position:static}
+        section{scroll-margin-top:16px}
+        .stage{height:calc(100svh - 24px);min-height:320px}
+      }
+      /* small tablets: keep the about timeline readable side by side */
+      @media (min-width:701px) and (max-width:900px){
+        .timeline li{grid-template-columns:96px 1fr}
+      }
+    </style>
   </head>
   <body>
     <!-- icon sprite -->
@@ -543,7 +651,7 @@
           <div class="room-tip" id="room-tip"></div>
         </div>
         <div class="stage-tools">
-          <p class="stage-hint2"><span class="hand">drag &amp; click around</span>鼠标拖动旋转小屋，滚轮缩放，悬停看提示，点家具逛到对应角落（手机上拖动 / 双指缩放）。</p>
+          <p class="stage-hint2"><span class="hand">drag &amp; click around</span>左右拖动旋转小屋，滚轮或双指缩放，点家具逛到对应角落。</p>
           <div class="stage-bar2" role="group" aria-label="小屋快捷导航">
             <button class="stage-btn" type="button" data-room="works">书桌 · 作品</button>
             <button class="stage-btn" type="button" data-room="about">书架 · 关于我</button>
@@ -1853,12 +1961,22 @@
           var hits = raycaster.intersectObjects(pickables, true);
           return hits.length ? hits[0].object : null;
         }
-        var downX = 0, downY = 0;
+        var downX = 0, downY = 0, downId = null, multiTouch = false;
         renderer.domElement.addEventListener("pointerdown", function (e) {
-          downX = e.clientX; downY = e.clientY; idle = false;
+          idle = false;
+          if (downId !== null) { multiTouch = true; return; }
+          downId = e.pointerId; downX = e.clientX; downY = e.clientY;
+        });
+        renderer.domElement.addEventListener("pointercancel", function (e) {
+          if (e.pointerId === downId) { downId = null; multiTouch = false; }
         });
         renderer.domElement.addEventListener("pointerup", function (e) {
-          if (Math.hypot(e.clientX - downX, e.clientY - downY) > 7) return;
+          if (e.pointerId !== downId) return;
+          var wasMulti = multiTouch;
+          downId = null; multiTouch = false;
+          if (wasMulti) return; /* a pinch is not a tap on the furniture */
+          var slop = e.pointerType === "touch" ? 14 : 7;
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) > slop) return;
           var hit = pickAt(e.clientX, e.clientY);
           if (!hit || !hit.userData.roomId) return;
           var id = hit.userData.roomId;
@@ -2039,6 +2157,17 @@
         document.getElementById("lb-prev").addEventListener("click", function (e) { e.stopPropagation(); show(idx - 1); });
         document.getElementById("lb-next").addEventListener("click", function (e) { e.stopPropagation(); show(idx + 1); });
         lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+        var swipeX = null, swipeY = null;
+        lb.addEventListener("touchstart", function (e) {
+          swipeX = e.touches[0].clientX; swipeY = e.touches[0].clientY;
+        }, { passive: true });
+        lb.addEventListener("touchend", function (e) {
+          if (swipeX === null) return;
+          var dx = e.changedTouches[0].clientX - swipeX;
+          var dy = e.changedTouches[0].clientY - swipeY;
+          swipeX = swipeY = null;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
+        }, { passive: true });
         document.addEventListener("keydown", function (e) {
           if (!lb.classList.contains("open")) return;
           if (e.key === "Escape") close();
